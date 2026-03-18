@@ -1,0 +1,10 @@
+{
+  "Index": "10",
+  "Project Name": "qiskit",
+  "Project Link": "https://github.com/Qiskit/qiskit",
+  "Task Type": "Bug Fix",
+  "Issue Link": "https://github.com/Qiskit/qiskit/issues/15595",
+  "Issue Title": "inverse() on circuits containing initialize() crashes with a misleading internal error instead of raising CircuitError, like in the case of reset() ",
+  "Issue Description": "Non-unitary instruction, initialize() must fail early in inverse() with a CircuitError raised, not during gate construction, similarly to reset().",
+  "Language": "python"
+}

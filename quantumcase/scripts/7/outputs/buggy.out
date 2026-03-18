@@ -1,0 +1,29 @@
+thread '<unnamed>' (295144) panicked at crates\transpiler\src\passes\basis_translator\compose_transforms.rs:129:34:
+internal error: entered unreachable code: A non parameter-expression has snuck in
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Traceback (most recent call last):
+  File "e:\Lab\Qiskit\QuantumSWE-master\QuantumSWE-master\quantumswe\scripts\0\reproduce_scripts\buggy.py", line 27, in <module>
+    transpile(circuit, target=target)
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\compiler\transpiler.py", line 291, in transpile
+    out_circuits = pm.run(circuits, callback=callback, num_processes=num_processes)
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\transpiler\passmanager.py", line 415, in run
+    return super().run(circuits, output_name, callback, num_processes=num_processes)
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\transpiler\passmanager.py", line 438, in wrapper
+    return meth(*meth_args, **meth_kwargs)
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\transpiler\passmanager.py", line 197, in run
+    return super().run(
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\passmanager\passmanager.py", line 237, in run
+    out = [
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\passmanager\passmanager.py", line 238, in <listcomp>
+    _run_workflow(
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\passmanager\passmanager.py", line 311, in _run_workflow
+    passmanager_ir, final_state = flow_controller.execute(
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\passmanager\base_tasks.py", line 218, in execute
+    passmanager_ir, state = next_task.execute(
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\transpiler\basepasses.py", line 167, in execute
+    new_dag, state = super().execute(
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\passmanager\base_tasks.py", line 98, in execute
+    ret = self.run(passmanager_ir)
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\transpiler\passes\basis\basis_translator.py", line 120, in run
+    out = base_run(
+pyo3_runtime.PanicException: internal error: entered unreachable code: A non parameter-expression has snuck in

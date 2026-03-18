@@ -1,0 +1,16 @@
+{
+  "Index": 3,
+  "Project Name": "qiskit",
+  "Project Link": "https://github.com/Qiskit/qiskit",
+  "Task Type": "Scripts Error",
+  "Fix Commit": "44ba1f11573e7e06d4b4fc0a9da8e262b5212b6b",
+  "Fix Scripts": [
+  {"file name":"qiskit/transpiler/instruction_durations.py","lines":[[35,41],[83,98],[262,262]]}
+
+],
+  "Issue Link": "https://github.com/Qiskit/qiskit/issues/14694",
+  "Issue Title": "ASAPScheduleAnalysis Yields a TranspilerError given InstructionDurations",
+  "Issue Description": "The pass manager is failing to run the scheduling pass. The specific problem is that it thinks the duration of a particular gate is undefined for specific qubits even though these have been included in the InstructionDurations argument use for creating an ASAPScheduleAnalysis pass. Here's a stack trace for the specific example code I've provided.",
+  "PR Link": "https://github.com/Qiskit/qiskit/pull/14769",
+  "Language": "python"
+}

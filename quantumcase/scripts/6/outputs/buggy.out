@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "e:\Lab\Qiskit\QuantumSWE-master\QuantumSWE-master\quantumswe\scripts\0\reproduce_scripts\buggy.py", line 13, in <module>
+    qc.assign_parameters({theta: 3.14159 / 2}, inplace=True)
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\circuit\quantumcircuit.py", line 5045, in assign_parameters
+    target._data.assign_parameters_mapping(raw_mapping)
+RuntimeError: internal error: circuit parameter table is inconsistent

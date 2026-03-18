@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/data/b/zsl/qiskit/./dataset/framework/12/reproduce_scripts/bug.py", line 18, in <module>
+    qc_scheduled = pm.run(qc_transpiled)
+  File "/data/b/zsl/qiskit/qiskit/transpiler/passmanager.py", line 474, in wrapper
+    return meth(*meth_args, **meth_kwargs)
+  File "/data/b/zsl/qiskit/qiskit/transpiler/passmanager.py", line 233, in run
+    return super().run(
+  File "/data/b/zsl/qiskit/qiskit/passmanager/passmanager.py", line 237, in run
+    out = [
+  File "/data/b/zsl/qiskit/qiskit/passmanager/passmanager.py", line 238, in <listcomp>
+    _run_workflow(
+  File "/data/b/zsl/qiskit/qiskit/passmanager/passmanager.py", line 312, in _run_workflow
+    passmanager_ir, final_state = flow_controller.execute(
+  File "/data/b/zsl/qiskit/qiskit/passmanager/base_tasks.py", line 218, in execute
+    passmanager_ir, state = next_task.execute(
+  File "/data/b/zsl/qiskit/qiskit/passmanager/base_tasks.py", line 98, in execute
+    ret = self.run(passmanager_ir)
+  File "/data/b/zsl/qiskit/qiskit/transpiler/passes/scheduling/scheduling/asap.py", line 50, in run
+    op_duration = self._get_node_duration(node, dag)
+  File "/data/b/zsl/qiskit/qiskit/transpiler/passes/scheduling/scheduling/base_scheduler.py", line 83, in _get_node_duration
+    raise TranspilerError(f"Duration of {node.op.name} on qubits {indices} is not found.")
+qiskit.transpiler.exceptions.TranspilerError: 'Duration of x on qubits [0] is not found.'

@@ -1,0 +1,12 @@
+{
+  "Index": 1,
+  "Project Name": "qiskit",
+  "Project Link": "https://github.com/Qiskit/qiskit",
+  "Task Type": "Bug Fix",
+  "Fix Commit": "876aff739e5786ee8f70df74be4020a01847bc33",
+  "Issue Link": "https://github.com/Qiskit/qiskit/issues/7612",
+  "Issue Title": "Partial trace operation throws up error once it is broken",
+  "Issue Description": "See minimal code example below",
+  "PR Link": "https://github.com/Qiskit/qiskit/pull/7613",
+  "Language": "python"
+}

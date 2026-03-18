@@ -1,0 +1,20 @@
+id: QB-000001
+track: RepoTrack
+summary: One-line description of the bug and expected fix
+oracle:
+  type: deterministic
+  expected:
+    - 0.6
+    - 0.8
+environment:
+  python: "3.10"
+  deps:
+    - qiskit==1.2.4
+commands:
+  setup: python -m pip install -r env/requirements.txt
+  apply_patch: python ../../scripts/apply_patch.py patch.diff
+  evaluate: bash reproduce/run.sh
+metadata:
+  repo_name: qiskit
+  fix_commit: "<fill-me>"
+  issue_link: "<fill-me>"

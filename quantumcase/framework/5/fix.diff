@@ -1,0 +1,67 @@
+diff --git a/doc/releases/changelog-dev.md b/doc/releases/changelog-dev.md
+index 213aaa80347..e42407c3538 100644
+--- a/doc/releases/changelog-dev.md
++++ b/doc/releases/changelog-dev.md
+@@ -560,6 +560,10 @@ A warning message has been added to :doc:`Building a plugin <../development/plug
+ * Fixes a bug where :func:`~.change_op_basis` cannot be captured when the `uncompute_op` is left out.
+   [(#8695)](https://github.com/PennyLaneAI/pennylane/pull/8695)
+ 
++* Fixes a bug where decomposition rules are sometimes incorrectly disregarded by the `DecompositionGraph` when a higher level
++  decomposition rule uses dynamically allocated work wires.
++  [(#8725)](https://github.com/PennyLaneAI/pennylane/pull/8725)
++
+ * Fixes a bug where :class:`~.ops.ChangeOpBasis` is not correctly reconstructed using `qml.pytrees.unflatten(*qml.pytrees.flatten(op))`
+   [(#8721)](https://github.com/PennyLaneAI/pennylane/issues/8721)
+ 
+diff --git a/pennylane/decomposition/decomposition_graph.py b/pennylane/decomposition/decomposition_graph.py
+index 8ffa9f50ba1..ba1ad488206 100644
+--- a/pennylane/decomposition/decomposition_graph.py
++++ b/pennylane/decomposition/decomposition_graph.py
+@@ -126,6 +126,8 @@ def count(self, op: CompressedResourceOp):
+ 
+     def is_feasible(self, num_work_wires: int | None):
+         """Checks whether this decomposition is feasible under a work wire constraint"""
++        if not self.work_wire_dependent:
++            return True
+         if num_work_wires is None:
+             return True
+         return num_work_wires - self.num_work_wire_not_available >= self.work_wire_spec.total
+diff --git a/tests/decomposition/test_decomposition_graph.py b/tests/decomposition/test_decomposition_graph.py
+index 3eb3913209c..1d76fc3e831 100644
+--- a/tests/decomposition/test_decomposition_graph.py
++++ b/tests/decomposition/test_decomposition_graph.py
+@@ -502,6 +502,34 @@ def _decomp2_without_work_wire(*_, **__):
+         assert solution.decomposition(op, num_work_wires=None) is _decomp2_with_work_wire
+         assert solution.decomposition(small_op, num_work_wires=None) is _decomp_with_work_wire
+ 
++    def test_non_work_wire_dependent_ops_reused(self, _):
++        """Tests that ops that are not work-wire dependent are not affected by work-wire
++        dependent decomposition rules upstream."""
++
++        class SimpleOp(Operation):  # pylint: disable=too-few-public-methods
++            """A simple operation that does not depend on work wires."""
++
++        @qml.register_resources({qml.X: 1})
++        def _simple_decomp(_):
++            raise NotImplementedError
++
++        class CustomOp(Operation):  # pylint: disable=too-few-public-methods
++            """Another operation."""
++
++        @qml.register_resources({SimpleOp: 1}, work_wires={"zeroed": 1})
++        def _custom_decomp(_):
++            raise NotImplementedError
++
++        graph = DecompositionGraph(
++            [CustomOp(0), SimpleOp(0)],
++            gate_set={qml.X},
++            fixed_decomps={SimpleOp: _simple_decomp, CustomOp: _custom_decomp},
++        )
++        solution = graph.solve()
++
++        assert not solution.is_solved_for(CustomOp(0))
++        assert solution.is_solved_for(SimpleOp(0))
++
+ 
+ @pytest.mark.unit
+ @patch(

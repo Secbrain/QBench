@@ -1,0 +1,497 @@
+[
+  {
+    "baseline": "noop",
+    "id": "QBENCH-001",
+    "track": "RepoTrack",
+    "oracle_type": "deterministic",
+    "pass": false,
+    "diagnostics": {
+      "pass": false,
+      "observed": [
+        0.4,
+        0.6
+      ]
+    }
+  },
+  {
+    "baseline": "noop",
+    "id": "QBENCH-002",
+    "track": "ScriptTrack",
+    "oracle_type": "deterministic",
+    "pass": false,
+    "diagnostics": {
+      "pass": false,
+      "observed": 4
+    }
+  },
+  {
+    "baseline": "noop",
+    "id": "QBENCH-003",
+    "track": "RepoTrack",
+    "oracle_type": "probabilistic",
+    "pass": false,
+    "diagnostics": {
+      "pass": false,
+      "mean_distance": 0.22333333333333336,
+      "distances": [
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336
+      ],
+      "error_runs": 0
+    }
+  },
+  {
+    "baseline": "noop",
+    "id": "QBENCH-004",
+    "track": "ScriptTrack",
+    "oracle_type": "probabilistic",
+    "pass": true,
+    "diagnostics": {
+      "pass": true,
+      "mean_distance": 0.05666666666666666,
+      "distances": [
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667
+      ],
+      "error_runs": 0
+    }
+  },
+  {
+    "baseline": "noop",
+    "id": "QBENCH-005",
+    "track": "RepoTrack",
+    "oracle_type": "deterministic",
+    "pass": false,
+    "diagnostics": {
+      "pass": false,
+      "observed": -1.0
+    }
+  },
+  {
+    "baseline": "noop",
+    "id": "QBENCH-006",
+    "track": "ScriptTrack",
+    "oracle_type": "probabilistic",
+    "pass": false,
+    "diagnostics": {
+      "pass": false,
+      "mean_distance": 0.5220000000000001,
+      "distances": [
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522
+      ],
+      "error_runs": 0
+    }
+  },
+  {
+    "baseline": "noop",
+    "id": "QBENCH-007",
+    "track": "RepoTrack",
+    "oracle_type": "deterministic",
+    "pass": false,
+    "diagnostics": {
+      "pass": false,
+      "observed": -1.0
+    }
+  },
+  {
+    "baseline": "noop",
+    "id": "QBENCH-008",
+    "track": "ScriptTrack",
+    "oracle_type": "probabilistic",
+    "pass": false,
+    "diagnostics": {
+      "pass": false,
+      "error": "all_runs_failed"
+    }
+  },
+  {
+    "baseline": "random",
+    "id": "QBENCH-001",
+    "track": "RepoTrack",
+    "oracle_type": "deterministic",
+    "pass": false,
+    "diagnostics": {
+      "pass": false,
+      "observed": [
+        0.4,
+        0.6
+      ]
+    }
+  },
+  {
+    "baseline": "random",
+    "id": "QBENCH-002",
+    "track": "ScriptTrack",
+    "oracle_type": "deterministic",
+    "pass": false,
+    "diagnostics": {
+      "pass": false,
+      "observed": 4
+    }
+  },
+  {
+    "baseline": "random",
+    "id": "QBENCH-003",
+    "track": "RepoTrack",
+    "oracle_type": "probabilistic",
+    "pass": false,
+    "diagnostics": {
+      "pass": false,
+      "mean_distance": 0.22333333333333336,
+      "distances": [
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336,
+        0.22333333333333336
+      ],
+      "error_runs": 0
+    }
+  },
+  {
+    "baseline": "random",
+    "id": "QBENCH-004",
+    "track": "ScriptTrack",
+    "oracle_type": "probabilistic",
+    "pass": true,
+    "diagnostics": {
+      "pass": true,
+      "mean_distance": 0.05666666666666666,
+      "distances": [
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667
+      ],
+      "error_runs": 0
+    }
+  },
+  {
+    "baseline": "random",
+    "id": "QBENCH-005",
+    "track": "RepoTrack",
+    "oracle_type": "deterministic",
+    "pass": false,
+    "diagnostics": {
+      "pass": false,
+      "observed": -1.0
+    }
+  },
+  {
+    "baseline": "random",
+    "id": "QBENCH-006",
+    "track": "ScriptTrack",
+    "oracle_type": "probabilistic",
+    "pass": false,
+    "diagnostics": {
+      "pass": false,
+      "mean_distance": 0.5220000000000001,
+      "distances": [
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522,
+        0.522
+      ],
+      "error_runs": 0
+    }
+  },
+  {
+    "baseline": "random",
+    "id": "QBENCH-007",
+    "track": "RepoTrack",
+    "oracle_type": "deterministic",
+    "pass": false,
+    "diagnostics": {
+      "pass": false,
+      "observed": -1.0
+    }
+  },
+  {
+    "baseline": "random",
+    "id": "QBENCH-008",
+    "track": "ScriptTrack",
+    "oracle_type": "probabilistic",
+    "pass": false,
+    "diagnostics": {
+      "pass": false,
+      "error": "all_runs_failed"
+    }
+  },
+  {
+    "baseline": "perfect",
+    "id": "QBENCH-001",
+    "track": "RepoTrack",
+    "oracle_type": "deterministic",
+    "pass": true,
+    "diagnostics": {
+      "pass": true,
+      "observed": [
+        0.6,
+        0.8
+      ]
+    }
+  },
+  {
+    "baseline": "perfect",
+    "id": "QBENCH-002",
+    "track": "ScriptTrack",
+    "oracle_type": "deterministic",
+    "pass": true,
+    "diagnostics": {
+      "pass": true,
+      "observed": 5
+    }
+  },
+  {
+    "baseline": "perfect",
+    "id": "QBENCH-003",
+    "track": "RepoTrack",
+    "oracle_type": "probabilistic",
+    "pass": true,
+    "diagnostics": {
+      "pass": true,
+      "mean_distance": 0.013333333333333308,
+      "distances": [
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308,
+        0.013333333333333308
+      ],
+      "error_runs": 0
+    }
+  },
+  {
+    "baseline": "perfect",
+    "id": "QBENCH-004",
+    "track": "ScriptTrack",
+    "oracle_type": "probabilistic",
+    "pass": true,
+    "diagnostics": {
+      "pass": true,
+      "mean_distance": 0.05666666666666666,
+      "distances": [
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667,
+        0.05666666666666667
+      ],
+      "error_runs": 0
+    }
+  },
+  {
+    "baseline": "perfect",
+    "id": "QBENCH-005",
+    "track": "RepoTrack",
+    "oracle_type": "deterministic",
+    "pass": true,
+    "diagnostics": {
+      "pass": true,
+      "observed": 0.0
+    }
+  },
+  {
+    "baseline": "perfect",
+    "id": "QBENCH-006",
+    "track": "ScriptTrack",
+    "oracle_type": "probabilistic",
+    "pass": true,
+    "diagnostics": {
+      "pass": true,
+      "mean_distance": 0.02200000000000002,
+      "distances": [
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002,
+        0.02200000000000002
+      ],
+      "error_runs": 0
+    }
+  },
+  {
+    "baseline": "perfect",
+    "id": "QBENCH-007",
+    "track": "RepoTrack",
+    "oracle_type": "deterministic",
+    "pass": true,
+    "diagnostics": {
+      "pass": true,
+      "observed": 1.0
+    }
+  },
+  {
+    "baseline": "perfect",
+    "id": "QBENCH-008",
+    "track": "ScriptTrack",
+    "oracle_type": "probabilistic",
+    "pass": false,
+    "diagnostics": {
+      "pass": false,
+      "error": "all_runs_failed"
+    }
+  }
+]

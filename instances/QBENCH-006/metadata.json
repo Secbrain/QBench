@@ -1,0 +1,10 @@
+﻿{
+  "id": "QBENCH-006",
+  "track": "ScriptTrack",
+  "oracle_type": "probabilistic",
+  "summary": "Bell-state distribution missing entangling gate",
+  "environment": {
+    "python": "3.10",
+    "deps": ["qiskit==1.2.4"]
+  }
+}

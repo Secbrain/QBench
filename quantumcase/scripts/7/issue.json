@@ -1,0 +1,10 @@
+{
+  "Index": "7",
+  "Project Name": "qiskit",
+  "Project Link": "https://github.com/Qiskit/qiskit",
+  "Task Type": "Bug Fix",
+  "Issue Link": "https://github.com/Qiskit/qiskit/issues/14464",
+  "Issue Title": "SessionEquivalenceLibrary for parameterized gates with specific angles",
+  "Issue Description": "Is there any better way to achieve our goal? In general, we also added an equivalence for the U gate and the compilation works with that. Given that this definition leads to five gates, we wanted to add the RXGate with the specific angles explicitly to generate more optimized circuits.",
+  "Language": "python"
+}

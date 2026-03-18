@@ -1,0 +1,237 @@
+diff --git a/crates/transpiler/src/passes/alap_schedule_analysis.rs b/crates/transpiler/src/passes/alap_schedule_analysis.rs
+index 65bde95538de..f99377889c48 100644
+--- a/crates/transpiler/src/passes/alap_schedule_analysis.rs
++++ b/crates/transpiler/src/passes/alap_schedule_analysis.rs
+@@ -190,50 +190,49 @@ pub fn py_run_alap_schedule_analysis(
+     // Get the first duration type
+     let mut iter = node_durations.iter();
+     let py_dict = PyDict::new(py);
+-    if let Some((_, first_duration)) = iter.next() {
+-        if first_duration.extract::<u64>().is_ok() {
+-            // All durations are of type u64
+-            let mut op_durations = HashMap::new();
+-            for (py_node, py_duration) in node_durations.iter() {
+-                let node_idx = py_node
+-                    .downcast_into::<DAGOpNode>()?
+-                    .extract::<DAGNode>()?
+-                    .node
+-                    .expect("Node index not found.");
+-                let val = py_duration.extract::<u64>()?;
+-                op_durations.insert(node_idx, val);
+-            }
+-            let node_start_time =
+-                run_alap_schedule_analysis::<u64>(dag, clbit_write_latency, op_durations)?;
+-            for (node_idx, t1) in node_start_time {
+-                let node = dag.get_node(py, node_idx)?;
+-                py_dict.set_item(node, t1)?;
+-            }
+-        } else if first_duration.extract::<f64>().is_ok() {
+-            // All durations are of type f64
+-            let mut op_durations = HashMap::new();
+-            for (py_node, py_duration) in node_durations.iter() {
+-                let node_idx = py_node
+-                    .downcast_into::<DAGOpNode>()?
+-                    .extract::<DAGNode>()?
+-                    .node
+-                    .expect("Node index not found.");
+-                let val = py_duration.extract::<f64>()?;
+-                op_durations.insert(node_idx, val);
+-            }
+-            let node_start_time =
+-                run_alap_schedule_analysis::<f64>(dag, clbit_write_latency as f64, op_durations)?;
+-            for (node_idx, t1) in node_start_time {
+-                let node = dag.get_node(py, node_idx)?;
+-                py_dict.set_item(node, t1)?;
+-            }
+-        } else {
+-            return Err(TranspilerError::new_err("Duration must be int or float"));
++    let Some((_, first_duration)) = iter.next() else {
++        // Empty circuit.
++        return Ok(py_dict.into());
++    };
++    if first_duration.extract::<u64>().is_ok() {
++        // All durations are of type u64
++        let mut op_durations = HashMap::new();
++        for (py_node, py_duration) in node_durations.iter() {
++            let node_idx = py_node
++                .downcast_into::<DAGOpNode>()?
++                .extract::<DAGNode>()?
++                .node
++                .expect("Node index not found.");
++            let val = py_duration.extract::<u64>()?;
++            op_durations.insert(node_idx, val);
++        }
++        let node_start_time =
++            run_alap_schedule_analysis::<u64>(dag, clbit_write_latency, op_durations)?;
++        for (node_idx, t1) in node_start_time {
++            let node = dag.get_node(py, node_idx)?;
++            py_dict.set_item(node, t1)?;
++        }
++    } else if first_duration.extract::<f64>().is_ok() {
++        // All durations are of type f64
++        let mut op_durations = HashMap::new();
++        for (py_node, py_duration) in node_durations.iter() {
++            let node_idx = py_node
++                .downcast_into::<DAGOpNode>()?
++                .extract::<DAGNode>()?
++                .node
++                .expect("Node index not found.");
++            let val = py_duration.extract::<f64>()?;
++            op_durations.insert(node_idx, val);
++        }
++        let node_start_time =
++            run_alap_schedule_analysis::<f64>(dag, clbit_write_latency as f64, op_durations)?;
++        for (node_idx, t1) in node_start_time {
++            let node = dag.get_node(py, node_idx)?;
++            py_dict.set_item(node, t1)?;
+         }
+     } else {
+-        return Err(TranspilerError::new_err("No durations provided"));
++        return Err(TranspilerError::new_err("Duration must be int or float"));
+     }
+-
+     Ok(py_dict.into())
+ }
+ 
+diff --git a/crates/transpiler/src/passes/asap_schedule_analysis.rs b/crates/transpiler/src/passes/asap_schedule_analysis.rs
+index 424ba399c368..df53176c0b72 100644
+--- a/crates/transpiler/src/passes/asap_schedule_analysis.rs
++++ b/crates/transpiler/src/passes/asap_schedule_analysis.rs
+@@ -167,50 +167,49 @@ pub fn py_run_asap_schedule_analysis(
+     // Get the first duration type
+     let mut iter = node_durations.iter();
+     let py_dict = PyDict::new(py);
+-    if let Some((_, first_duration)) = iter.next() {
+-        if first_duration.extract::<u64>().is_ok() {
+-            // All durations are of type u64
+-            let mut op_durations = HashMap::new();
+-            for (py_node, py_duration) in node_durations.iter() {
+-                let node_idx = py_node
+-                    .downcast_into::<DAGOpNode>()?
+-                    .extract::<DAGNode>()?
+-                    .node
+-                    .expect("Node index not found.");
+-                let val = py_duration.extract::<u64>()?;
+-                op_durations.insert(node_idx, val);
+-            }
+-            let node_start_time =
+-                run_asap_schedule_analysis::<u64>(dag, clbit_write_latency, op_durations)?;
+-            for (node_idx, t1) in node_start_time {
+-                let node = dag.get_node(py, node_idx)?;
+-                py_dict.set_item(node, t1)?;
+-            }
+-        } else if first_duration.extract::<f64>().is_ok() {
+-            // All durations are of type f64
+-            let mut op_durations = HashMap::new();
+-            for (py_node, py_duration) in node_durations.iter() {
+-                let node_idx = py_node
+-                    .downcast_into::<DAGOpNode>()?
+-                    .extract::<DAGNode>()?
+-                    .node
+-                    .expect("Node index not found.");
+-                let val = py_duration.extract::<f64>()?;
+-                op_durations.insert(node_idx, val);
+-            }
+-            let node_start_time =
+-                run_asap_schedule_analysis::<f64>(dag, clbit_write_latency as f64, op_durations)?;
+-            for (node_idx, t1) in node_start_time {
+-                let node = dag.get_node(py, node_idx)?;
+-                py_dict.set_item(node, t1)?;
+-            }
+-        } else {
+-            return Err(TranspilerError::new_err("Duration must be int or float"));
++    let Some((_, first_duration)) = iter.next() else {
++        // Empty circuit.
++        return Ok(py_dict.into());
++    };
++    if first_duration.extract::<u64>().is_ok() {
++        // All durations are of type u64
++        let mut op_durations = HashMap::new();
++        for (py_node, py_duration) in node_durations.iter() {
++            let node_idx = py_node
++                .downcast_into::<DAGOpNode>()?
++                .extract::<DAGNode>()?
++                .node
++                .expect("Node index not found.");
++            let val = py_duration.extract::<u64>()?;
++            op_durations.insert(node_idx, val);
++        }
++        let node_start_time =
++            run_asap_schedule_analysis::<u64>(dag, clbit_write_latency, op_durations)?;
++        for (node_idx, t1) in node_start_time {
++            let node = dag.get_node(py, node_idx)?;
++            py_dict.set_item(node, t1)?;
++        }
++    } else if first_duration.extract::<f64>().is_ok() {
++        // All durations are of type f64
++        let mut op_durations = HashMap::new();
++        for (py_node, py_duration) in node_durations.iter() {
++            let node_idx = py_node
++                .downcast_into::<DAGOpNode>()?
++                .extract::<DAGNode>()?
++                .node
++                .expect("Node index not found.");
++            let val = py_duration.extract::<f64>()?;
++            op_durations.insert(node_idx, val);
++        }
++        let node_start_time =
++            run_asap_schedule_analysis::<f64>(dag, clbit_write_latency as f64, op_durations)?;
++        for (node_idx, t1) in node_start_time {
++            let node = dag.get_node(py, node_idx)?;
++            py_dict.set_item(node, t1)?;
+         }
+     } else {
+-        return Err(TranspilerError::new_err("No durations provided"));
++        return Err(TranspilerError::new_err("Duration must be int or float"));
+     }
+-
+     Ok(py_dict.into())
+ }
+ 
+diff --git a/releasenotes/notes/fix-scheduling-empty-circuit-18a526082cac6925.yaml b/releasenotes/notes/fix-scheduling-empty-circuit-18a526082cac6925.yaml
+new file mode 100644
+index 000000000000..6019e70d64f0
+--- /dev/null
++++ b/releasenotes/notes/fix-scheduling-empty-circuit-18a526082cac6925.yaml
+@@ -0,0 +1,6 @@
++---
++fixes:
++  - |
++    The scheduling passes, :class:`.ALAPScheduleAnalysis` and :class:`.ASAPScheduleAnalysis`, will
++    now correctly handle circuits with no operations in them.  Previously they would raise a
++    :exc:`.TranspilerError` falsely claiming "No durations provided".  Fixed `#15145 <https://github.com/Qiskit/qiskit/issues/15145>`__.
+diff --git a/test/python/transpiler/test_scheduling_padding_pass.py b/test/python/transpiler/test_scheduling_padding_pass.py
+index b5c248bc02e9..de56d2e85930 100644
+--- a/test/python/transpiler/test_scheduling_padding_pass.py
++++ b/test/python/transpiler/test_scheduling_padding_pass.py
+@@ -18,6 +18,7 @@
+ from qiskit import QuantumCircuit
+ from qiskit.circuit import Measure
+ from qiskit.circuit.library import CXGate, HGate
++from qiskit.transpiler import PropertySet
+ from qiskit.transpiler.instruction_durations import InstructionDurations
+ from qiskit.transpiler.passes import (
+     ASAPScheduleAnalysis,
+@@ -126,6 +127,22 @@ def test_measure_after_measure(self, schedule_pass):
+ 
+         self.assertEqual(expected, scheduled)
+ 
++    @data(ALAPScheduleAnalysis, ASAPScheduleAnalysis)
++    def test_empty_circuit(self, schedule_pass):
++        """An empty cirucit is trivially scheduled, so we should succeed without error."""
++        target = Target(num_qubits=4)
++        target.add_instruction(
++            CXGate(), {(i, i + 1): InstructionProperties(duration=1e-3) for i in range(3)}
++        )
++        target.add_instruction(
++            Measure(), {(i,): InstructionProperties(duration=1e-3) for i in range(4)}
++        )
++        qc = QuantumCircuit(4, 4)
++        property_set = PropertySet()
++        pass_ = schedule_pass(target=target)
++        pass_(qc, property_set=property_set)
++        self.assertEqual(property_set["node_start_time"], {})
++
+     @data(ALAPScheduleAnalysis, ASAPScheduleAnalysis)
+     def test_shorter_measure_after_measure(self, schedule_pass):
+         """Test if ALAP/ASAP schedules circuits with shorter measure after measure with a common clbit.

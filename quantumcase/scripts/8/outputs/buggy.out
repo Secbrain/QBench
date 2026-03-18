@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "e:\Lab\Qiskit\QuantumSWE-master\QuantumSWE-master\quantumswe\scripts\0\reproduce_scripts\buggy.py", line 25, in <module>
+    backend.run(uncompiled_circ, shots=10).result()
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit_aer\jobs\utils.py", line 38, in _wrapper
+    return func(self, *args, **kwargs)
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit_aer\jobs\aerjob.py", line 96, in result
+    return self._future.result(timeout=timeout)
+  File "F:\Anaconda\envs\qiskit_env\lib\concurrent\futures\_base.py", line 451, in result
+    return self.__get_result()
+  File "F:\Anaconda\envs\qiskit_env\lib\concurrent\futures\_base.py", line 403, in __get_result
+    raise self._exception
+  File "F:\Anaconda\envs\qiskit_env\lib\concurrent\futures\thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit_aer\backends\aerbackend.py", line 456, in _execute_circuits_job
+    aer_circuits, idx_maps = assemble_circuits(circuits)
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit_aer\backends\aer_compiler.py", line 1084, in assemble_circuits
+    aer_circuits, idx_maps = zip(*[assemble_circuit(circuit) for circuit in circuits])
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit_aer\backends\aer_compiler.py", line 1084, in <listcomp>
+    aer_circuits, idx_maps = zip(*[assemble_circuit(circuit) for circuit in circuits])
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit_aer\backends\aer_compiler.py", line 750, in assemble_circuit
+    num_of_aer_ops += _assemble_op(
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit_aer\backends\aer_compiler.py", line 1048, in _assemble_op
+    raise AerError(f"unknown instruction: {name}")
+qiskit_aer.aererror.AerError: 'unknown instruction: dcx'

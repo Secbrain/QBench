@@ -1,0 +1,16 @@
+{
+  "Index": 1,
+  "Project Name": "qiskit",
+  "Project Link": "https://github.com/Qiskit/qiskit",
+  "Task Type": "Bug Fix",
+  "Fix Commit": "54374f3c61c0090fedab803f701dfb7f5d6506af",
+  "Fix Files": [
+    {"file_name": "qiskit/circuit/library/pauli_evolution.py", "lines": [[337, 341]]},
+    {"file_name": "test/python/circuit/library/test_evolution_gate.py", "lines": [[933, 951]]}
+  ],
+  "Issue Link": "https://github.com/Qiskit/qiskit/issues/15167",
+  "Issue Title": "Fix visualization of pauli evolution gates with I terms",
+  "Issue Description": "Visualizing quantum circuits with PauliEvolutionGates draws boxes over all of the qubits used by the gate but ignores the \"I\"-labels. In particular, the following code snippet:\nfrom qiskit.circuit import QuantumCircuit\nfrom qiskit.quantum_info import SparseObservable\nfrom qiskit.circuit.library import PauliEvolutionGate\n\nevo1 = PauliEvolutionGate(SparseObservable.from_list([(\"XXII\", 1)]), 1)\nevo2 = PauliEvolutionGate(SparseObservable.from_list([(\"IXXI\", 1)]), 1)\nevo3 = PauliEvolutionGate(SparseObservable.from_list([(\"IIXX\", 1)]), 1)\n\nqc = QuantumCircuit(4)\nqc.append(evo1, [0, 1, 2, 3])\nqc.append(evo2, [0, 1, 2, 3])\nqc.append(evo3, [0, 1, 2, 3])\n\nprint(qc)\n\nproduces\nwith the three different Pauli evolution gates represented exactly the same. I don't have a very strong opinion about this, but it would helpful to keep the missing \"I\"s in the label.",
+  "PR Link": "https://github.com/Qiskit/qiskit/pull/15173",
+  "Language": "python"
+}

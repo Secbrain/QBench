@@ -1,0 +1,29 @@
+thread '<unnamed>' (300040) panicked at crates\transpiler\src\passes\consolidate_blocks.rs:219:43:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Traceback (most recent call last):
+  File "e:\Lab\Qiskit\QuantumSWE-master\QuantumSWE-master\quantumswe\framework\0\reproduce_scripts\buggy.py", line 26, in <module>
+    uncompiled_circ = transpile(qc, backend, optimization_level=2)
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\compiler\transpiler.py", line 291, in transpile
+    out_circuits = pm.run(circuits, callback=callback, num_processes=num_processes)
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\transpiler\passmanager.py", line 415, in run
+    return super().run(circuits, output_name, callback, num_processes=num_processes)
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\transpiler\passmanager.py", line 438, in wrapper
+    return meth(*meth_args, **meth_kwargs)
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\transpiler\passmanager.py", line 197, in run
+    return super().run(
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\passmanager\passmanager.py", line 237, in run
+    out = [
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\passmanager\passmanager.py", line 238, in <listcomp>
+    _run_workflow(
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\passmanager\passmanager.py", line 311, in _run_workflow
+    passmanager_ir, final_state = flow_controller.execute(
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\passmanager\base_tasks.py", line 218, in execute
+    passmanager_ir, state = next_task.execute(
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\transpiler\basepasses.py", line 167, in execute
+    new_dag, state = super().execute(
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\passmanager\base_tasks.py", line 98, in execute
+    ret = self.run(passmanager_ir)
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\transpiler\passes\optimization\consolidate_blocks.py", line 150, in run
+    consolidate_blocks(
+pyo3_runtime.PanicException: called `Option::unwrap()` on a `None` value

@@ -1,0 +1,10 @@
+﻿{
+  "id": "QBENCH-002",
+  "track": "ScriptTrack",
+  "oracle_type": "deterministic",
+  "summary": "Basis state parser off-by-one",
+  "environment": {
+    "python": "3.10",
+    "deps": []
+  }
+}

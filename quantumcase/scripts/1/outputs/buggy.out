@@ -1,0 +1,21 @@
+0: ──S†──H──S──H──T──H──T──H──T──H──T──H──T──S──H──T──S──H──T──H──T──S──H──T──S──H──T──S──H──T ···
+
+0: ··· ──H──T──H──T──H──T──H──T──H──T──H──T──S──H──T──S──H──T──S──H──T──S──H──T──S──H──T──H──T ···
+
+0: ··· ──S──H──T──H──T──S──H──T──H──T──H──T──S──H──T──H──T──H──T──S──H──T──H──T──H──T──H──T──S ···
+
+0: ··· ──H──T──H──T──H──T──H──T──H──T──H──T──H──T──S──H──T──S──H──T──S──H──T──H──T──X──H──S─┤  
+--- Resources: ---
+ Total wires: 1
+   algorithmic wires: 1
+   allocated wires: 0
+     zero state: 0
+     any state: 0
+ Total gates : 159
+   'T': 90,
+   'X': 1,
+   'S': 20,
+   'Hadamard': 48
+counting T gates in qml.draw(): 46
+counting H gates in qml.draw(): 48
+counting S gates in qml.draw(): 21

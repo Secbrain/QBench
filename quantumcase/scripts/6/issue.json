@@ -1,0 +1,10 @@
+{
+  "Index": "6",
+  "Project Name": "qiskit",
+  "Project Link": "https://github.com/Qiskit/qiskit",
+  "Task Type": "Bug Fix",
+  "Issue Link": "https://github.com/Qiskit/qiskit/issues/15657",
+  "Issue Title": "ForLoopOp with reused Parameter causes circuit parameter table is inconsistent on assign_parameters",
+  "Issue Description": "When using qiskit.circuit.controlflow.ForLoopOp, calling QuantumCircuit.assign_parameters on the outer circuit raises a runtime error:RuntimeError: internal error: circuit parameter table is inconsistent,while the same code executes without error in Qiskit version 2.2.3.",
+  "Language": "python"
+}

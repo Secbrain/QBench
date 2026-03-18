@@ -1,0 +1,10 @@
+{
+  "Index": "5",
+  "Project Name": "qiskit",
+  "Project Link": "https://github.com/Qiskit/qiskit",
+  "Task Type": "Bug Fix",
+  "Issue Link": "https://github.com/Qiskit/qiskit/issues/15747",
+  "Issue Title": "Miscompilation of simple nested circuit at transpiler optimisation level 2 and 3",
+  "Issue Description": "There seems to be a miscompilation of my circuit, giving completely different shot count results at optimisation levels above 2 during transpile.",
+  "Language": "python"
+}

@@ -1,0 +1,10 @@
+﻿{
+  "id": "QBENCH-005",
+  "track": "RepoTrack",
+  "oracle_type": "deterministic",
+  "summary": "Expectation of Z for |+> state is incorrect due to wrong gate",
+  "environment": {
+    "python": "3.10",
+    "deps": ["qiskit==1.2.4"]
+  }
+}

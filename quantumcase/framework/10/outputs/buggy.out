@@ -1,0 +1,11 @@
+Attempting to synthesize reverse permutation for N=0 qubits (expecting error)...
+
+thread '<unnamed>' panicked at crates\synthesis\src\permutation\mod.rs:123:17:
+attempt to subtract with overflow
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Traceback (most recent call last):
+  File "e:\Lab\Qiskit\QuantumSWE-master\QuantumSWE-master\quantumswe\framework\0\reproduce_scripts\buggy.py", line 5, in <module>
+    qc_perm_invalid = synth_permutation_reverse_lnn_kms(num_qubits_invalid)
+  File "E:\Lab\Qiskit\qiskit\qiskit\synthesis\permutation\permutation_reverse_lnn.py", line 92, in synth_permutation_reverse_lnn_kms
+    synth_permutation_reverse_lnn_kms_inner(num_qubits), legacy_qubits=True
+pyo3_runtime.PanicException: attempt to subtract with overflow

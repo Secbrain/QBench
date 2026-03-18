@@ -1,0 +1,89 @@
+diff --git a/qiskit/qpy/interface.py b/qiskit/qpy/interface.py
+index bae52141e277..8c9727cd1b76 100644
+--- a/qiskit/qpy/interface.py
++++ b/qiskit/qpy/interface.py
+@@ -14,6 +14,7 @@
+ 
+ from __future__ import annotations
+ 
++import gzip
+ import io
+ import shutil
+ from json import JSONEncoder, JSONDecoder
+@@ -37,6 +38,13 @@
+ # pylint: disable=invalid-name
+ QPY_SUPPORTED_TYPES = QuantumCircuit
+ 
++# Some standard-library types claim to be `IOBase.seekable`, but don't actually support arbitrary
++# seeking in write mode.  We won't expand this list for incorrect third-party types, but
++# pragmatically, we can workaround trouble in the stdlib.
++#
++# See https://github.com/Qiskit/qiskit/issues/15157#issuecomment-3389209015 for more detail.
++KNOWN_BAD_SEEKERS = (gzip.GzipFile,)
++
+ # This version pattern is taken from the pypa packaging project:
+ # https://github.com/pypa/packaging/blob/21.3/packaging/version.py#L223-L254
+ # which is dual licensed Apache 2.0 and BSD see the source for the original
+@@ -216,8 +224,8 @@ def _write_circuit(out_stream, circuit):
+ 
+     if version >= 16:
+         # We need a circuit table.
+-        if file_obj.seekable():
+-            # Fast path to write the seekable stream in place.
++        if file_obj.seekable() and not isinstance(file_obj, KNOWN_BAD_SEEKERS):
++            # Fast path for properly seekable streams
+             file_offsets = []
+             table_start = file_obj.tell()
+             # Skip past the circuit table to write circuit contents first.
+diff --git a/releasenotes/notes/fix-gzip-qpy-6c4a5a8865924c10.yaml b/releasenotes/notes/fix-gzip-qpy-6c4a5a8865924c10.yaml
+new file mode 100644
+index 000000000000..8bd086ca69a8
+--- /dev/null
++++ b/releasenotes/notes/fix-gzip-qpy-6c4a5a8865924c10.yaml
+@@ -0,0 +1,5 @@
++---
++fixes:
++  - |
++    :func:`.qpy.dump` can now handle writing out to ``.gz`` files opened using the standard-library
++    :mod:`gzip` module with QPY versions 16 or greater.  See `#15157 <https://github.com/Qiskit/qiskit/pull/15157>`__ for details.
+diff --git a/test/python/circuit/test_circuit_load_from_qpy.py b/test/python/circuit/test_circuit_load_from_qpy.py
+index 9d64ce472d13..f208dcb1cc26 100644
+--- a/test/python/circuit/test_circuit_load_from_qpy.py
++++ b/test/python/circuit/test_circuit_load_from_qpy.py
+@@ -13,9 +13,11 @@
+ 
+ """Test cases for qpy serialization."""
+ 
++import gzip
+ import io
+ import json
+ import random
++import tempfile
+ import unittest
+ import warnings
+ import re
+@@ -2266,6 +2268,24 @@ def test_pre_v16_rejects_ps_duration(self, version):
+         ):
+             dump(qc, fptr, version=version)
+ 
++    def test_roundtrip_from_gzip(self):
++        """Test that we can write out and read from a stdlib gzip file.
++
++        Regression test of https://github.com/Qiskit/qiskit/issues/15157."""
++        qc = QuantumCircuit(2, 2, name="first")
++        qc.h(0)
++        qc.cx(0, 1)
++        qc.measure(qc.qubits, qc.clbits)
++        circuits = [qc, qc.copy(name="second")]
++        with tempfile.TemporaryFile() as base_fptr:
++            with gzip.open(base_fptr, mode="w+b") as fptr:
++                dump(circuits, fptr)
++            base_fptr.seek(0)
++            with gzip.open(base_fptr, mode="r+b") as fptr:
++                out_circuits = load(fptr)
++        self.assertEqual(circuits, out_circuits)
++        self.assertEqual([qc.name for qc in circuits], [qc.name for qc in out_circuits])
++
+ 
+ class TestSymengineLoadFromQPY(QiskitTestCase):
+     """Test use of symengine in qpy set of methods."""

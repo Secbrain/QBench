@@ -1,0 +1,12 @@
+{
+  "Index": 1,
+  "Project Name": "qiskit",
+  "Project Link": "https://github.com/Qiskit/qiskit",
+  "Task Type": "Bug Fix",
+  "Fix Commit": "ab9114d0ccd801b76b125f37d619a807acd6e1a5",
+  "Issue Link": "https://github.com/Qiskit/qiskit/issues/7172",
+  "Issue Title": "QASM instruction not parameterized for two-qubit Pauli rotation gates",
+  "Issue Description": "As you can see, instead of creating a single rzx instruction that uses param0, it creates a single rzx for each value present in the circuit.Steps to reproduce the problemThis happens with at least all other RPPGates, where PP is placeholder for some Pauli matrices. I haven't tested it with other parameterized gates..",
+  "PR Link": "https://github.com/Qiskit/qiskit/pull/9953",
+  "Language": "python"
+}

@@ -1,0 +1,17 @@
+{
+  "Index": 5,
+  "Project Name": "pennylane",
+  "Project Link": "https://github.com/PennyLaneAI/pennylane",
+  "Task Type": "Bug Fix",
+  "Fix Commit": "ed778fbc42512cc2c0c01ecb3841958924c22045",
+  "Fix Files": [
+    { "file_name": "doc/releases/changelog-dev.md", "lines": [[560, 565]] },
+    { "file_name": "pennylane/decomposition/decomposition_graph.py", "lines": [[126, 131]] },
+    { "file_name": "tests/decomposition/test_decomposition_graph.py", "lines": [[502, 507]] }
+  ],
+  "Issue Link": "https://github.com/PennyLaneAI/pennylane/issues/8720",
+  "Issue Title": "[BUG] MultiControlledX cannot be decomposed with graph enabled for target gate set {RZ, RY, CNOT, GlobalPhase}",
+  "Issue Description": "Expected behavior\nRunning `circuit()` should work with graph-based decomposition enabled.\n\nimport pennylane as qml\nfrom functools import partial\n\nqml.decomposition.enable_graph()\n\n@partial(qml.transforms.decompose, gate_set={\"RZ\", \"RY\", \"CNOT\", \"GlobalPhase\"})\n@qml.qnode(qml.device(\"default.qubit\"))\ndef circuit():\n    qml.MultiControlledX([0, 1, 2, 3])\n    return qml.expval(qml.Z(0))\n\nActual behavior (buggy)\nRunning `circuit()` emits a warning that the graph-based decomposition cannot find a decomposition for MultiControlledX to the target gate set.\n\nObserved on server\n- Buggy (0.44.0-dev42):\n  UserWarning: The graph-based decomposition system is unable to find a decomposition for {'MultiControlledX'} to the target gate set {'RY', 'GlobalPhase', 'CNOT', 'RZ'}.",
+  "PR Link": "https://github.com/PennyLaneAI/pennylane/pull/8725",
+  "Language": "python"
+}

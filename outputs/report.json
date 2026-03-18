@@ -1,0 +1,56 @@
+{
+  "dataset": "QBench-Toy",
+  "baselines": {
+    "noop": {
+      "total": 8,
+      "pass": 1,
+      "pass_rate": 0.125,
+      "by_oracle": {
+        "deterministic": {
+          "total": 4,
+          "pass": 0,
+          "pass_rate": 0.0
+        },
+        "probabilistic": {
+          "total": 4,
+          "pass": 1,
+          "pass_rate": 0.25
+        }
+      }
+    },
+    "random": {
+      "total": 8,
+      "pass": 1,
+      "pass_rate": 0.125,
+      "by_oracle": {
+        "deterministic": {
+          "total": 4,
+          "pass": 0,
+          "pass_rate": 0.0
+        },
+        "probabilistic": {
+          "total": 4,
+          "pass": 1,
+          "pass_rate": 0.25
+        }
+      }
+    },
+    "perfect": {
+      "total": 8,
+      "pass": 7,
+      "pass_rate": 0.875,
+      "by_oracle": {
+        "deterministic": {
+          "total": 4,
+          "pass": 4,
+          "pass_rate": 1.0
+        },
+        "probabilistic": {
+          "total": 4,
+          "pass": 3,
+          "pass_rate": 0.75
+        }
+      }
+    }
+  }
+}

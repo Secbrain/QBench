@@ -1,0 +1,10 @@
+﻿{
+  "id": "QBENCH-001",
+  "track": "RepoTrack",
+  "oracle_type": "deterministic",
+  "summary": "Vector normalization returns incorrect scale",
+  "environment": {
+    "python": "3.10",
+    "deps": []
+  }
+}

@@ -1,0 +1,10 @@
+﻿{
+  "id": "QBENCH-007",
+  "track": "RepoTrack",
+  "oracle_type": "deterministic",
+  "summary": "Estimator expectation value uses wrong observable",
+  "environment": {
+    "python": "3.10",
+    "deps": ["qiskit==1.2.4"]
+  }
+}

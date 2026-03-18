@@ -1,0 +1,26 @@
+{
+  "Index": 3,
+  "Project Name": "qiskit",
+  "Project Link": "https://github.com/Qiskit/qiskit",
+  "Task Type": "bug",
+  "Fix Commit": "c9a00aa61b0324d484a218b31535b59d91f90f2a",
+  "Fix Files": [
+    {
+      "file_name": "qiskit/qpy/interface.py",
+      "lines": [[14, 20], [38, 50], [224, 231]]
+    },
+    {
+      "file_name": "releasenotes/notes/fix-gzip-qpy-6c4a5a8865924c10.yaml",
+      "lines": [[1, 5]]
+    },
+    {
+      "file_name": "test/python/circuit/test_circuit_load_from_qpy.py",
+      "lines": [[13, 23], [2268, 2291]]
+    }
+  ],
+  "Issue Link": "https://github.com/Qiskit/qiskit/issues/15157",
+  "Issue Title": "`qpy.dump` fails with gzip files in QPY v16 due to unsupported backward seek",
+  "Issue Description": "In QPY version 16 (Qiskit ≥ 2.2.0), qpy.dump() introduces a circuit offset table that requires seeking back to fill offsets after writing the circuit data. This causes an OSError: Negative seek in write mode when the output stream is a gzip.GzipFile opened in write mode, because gzip only supports forward seeks. This is probably caused by #14953 .",
+  "PR Link": "https://github.com/Qiskit/qiskit/pull/15158",
+  "Language": "python"
+}

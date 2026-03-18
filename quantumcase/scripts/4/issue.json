@@ -1,0 +1,10 @@
+{
+  "Index": "4",
+  "Project Name": "qiskit",
+  "Project Link": "https://github.com/Qiskit/qiskit",
+  "Task Type": "Bug Fix",
+  "Issue Link": "https://github.com/Qiskit/qiskit/issues/15748",
+  "Issue Title": "Rust panic called 'Option::unwrap()' on a 'None' value",
+  "Issue Description": "There seems to be an rust panic when trying to unwrap a doubly nested subcircuit at optimisation levels 2 and above when using transpile on the main circuit.",
+  "Language": "python"
+}

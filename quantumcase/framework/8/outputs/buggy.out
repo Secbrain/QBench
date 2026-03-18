@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/visitor/bench/cirq_repro/buggy_out.py", line 14, in <module>
+    assert c == c1
+AssertionError

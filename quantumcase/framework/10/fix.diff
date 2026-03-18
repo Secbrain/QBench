@@ -1,0 +1,73 @@
+diff --git a/crates/synthesis/src/permutation/mod.rs b/crates/synthesis/src/permutation/mod.rs
+index afb9ad26855f..bb05c158f4a2 100644
+--- a/crates/synthesis/src/permutation/mod.rs
++++ b/crates/synthesis/src/permutation/mod.rs
+@@ -120,7 +120,7 @@ pub(crate) fn _append_cx_stage1(gates: &mut LnnGatesVec, n: usize) {
+         ))
+     }
+ 
+-    for i in 0..(n.div_ceil(2) - 1) {
++    for i in 0..(n.div_ceil(2).saturating_sub(1)) {
+         gates.push((
+             StandardGate::CX,
+             smallvec![],
+diff --git a/releasenotes/notes/fix-0q-permutation-synthesis-e98a6e8909faf279.yaml b/releasenotes/notes/fix-0q-permutation-synthesis-e98a6e8909faf279.yaml
+new file mode 100644
+index 000000000000..57669d7cd396
+--- /dev/null
++++ b/releasenotes/notes/fix-0q-permutation-synthesis-e98a6e8909faf279.yaml
+@@ -0,0 +1,5 @@
++---
++fixes:
++  - |
++    The builtin permutation synthesis plugins in :mod:`qiskit.synthesis` will now
++    correctly handle zero-length permutations.
+diff --git a/test/python/synthesis/test_permutation_synthesis.py b/test/python/synthesis/test_permutation_synthesis.py
+index b6a1ca9e1857..ad3dd431e192 100644
+--- a/test/python/synthesis/test_permutation_synthesis.py
++++ b/test/python/synthesis/test_permutation_synthesis.py
+@@ -36,7 +36,7 @@
+ class TestPermutationSynthesis(QiskitTestCase):
+     """Test the permutation synthesis functions."""
+ 
+-    @data(4, 5, 10, 15, 20)
++    @data(0, 4, 5, 10, 15, 20)
+     def test_inverse_pattern(self, width):
+         """Test _inverse_pattern function produces correct index map."""
+         np.random.seed(1)
+@@ -72,7 +72,7 @@ def test_invalid_permutations(self, width):
+                 _validate_permutation(pattern_duplicate)
+                 self.assertIn(f"input contains {pattern[0]} more than once", str(exc.exception))
+ 
+-    @data(4, 5, 10, 15, 20)
++    @data(0, 4, 5, 10, 15, 20)
+     def test_synth_permutation_basic(self, width):
+         """Test synth_permutation_basic function produces the correct
+         circuit."""
+@@ -90,7 +90,7 @@ def test_synth_permutation_basic(self, width):
+             synthesized_pattern = LinearFunction(qc).permutation_pattern()
+             self.assertTrue(np.array_equal(synthesized_pattern, pattern))
+ 
+-    @data(4, 5, 10, 15, 20)
++    @data(0, 4, 5, 10, 15, 20)
+     def test_synth_permutation_acg(self, width):
+         """Test synth_permutation_acg function produces the correct
+         circuit."""
+@@ -111,7 +111,7 @@ def test_synth_permutation_acg(self, width):
+             synthesized_pattern = LinearFunction(qc).permutation_pattern()
+             self.assertTrue(np.array_equal(synthesized_pattern, pattern))
+ 
+-    @data(4, 5, 10, 15, 20)
++    @data(0, 4, 5, 10, 15, 20)
+     def test_synth_permutation_depth_lnn_kms(self, width):
+         """Test synth_permutation_depth_lnn_kms function produces the correct
+         circuit."""
+@@ -138,7 +138,7 @@ def test_synth_permutation_depth_lnn_kms(self, width):
+             synthesized_pattern = LinearFunction(qc).permutation_pattern()
+             self.assertTrue(np.array_equal(synthesized_pattern, pattern))
+ 
+-    @data(1, 2, 3, 4, 5, 10, 15, 20)
++    @data(0, 1, 2, 3, 4, 5, 10, 15, 20)
+     def test_synth_permutation_reverse_lnn_kms(self, num_qubits):
+         """Test synth_permutation_reverse_lnn_kms function produces the correct
+         circuit."""

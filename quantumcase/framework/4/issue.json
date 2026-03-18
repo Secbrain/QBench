@@ -1,0 +1,18 @@
+{
+  "Index": 4,
+  "Project Name": "pennylane",
+  "Project Link": "https://github.com/PennyLaneAI/pennylane",
+  "Task Type": "Bug Fix",
+  "Fix Commit": "f8fb43ad7aee23c8248fada1df0dd51e33c251d3",
+  "Fix Files": [
+    { "file_name": "pennylane/ops/op_math/change_op_basis.py", "lines": [[111, 116]] },
+    { "file_name": "pennylane/templates/subroutines/arithmetic/temporary_and.py", "lines": [[219, 272]] },
+    { "file_name": "tests/ops/functions/conftest.py", "lines": [[41, 47]] },
+    { "file_name": "tests/templates/subroutines/arithmetic/test_temporary_and.py", "lines": [[161, 179]] }
+  ],
+  "Issue Link": "https://github.com/PennyLaneAI/pennylane/issues/8721",
+  "Issue Title": "[BUG] Nested ChangeOpBasis is decomposed incorrectly with graph enabled",
+  "Issue Description": "Expected behavior\nThe following circuit is decomposed correctly.\n\nimport pennylane as qml\nfrom functools import partial\n\nqml.decomposition.enable_graph()\n\n@partial(qml.transforms.decompose, gate_set={\"T\", \"Z\", \"X\", \"Adjoint(T)\"})\n@qml.qnode(qml.device(\"default.qubit\"))\ndef circuit():\n    qml.change_op_basis(qml.change_op_basis(qml.T(0), qml.X(0)), qml.Z(0))\n    return qml.expval(qml.Z(0))\n\nActual behavior\nThe order of operations is incorrect\n>>> qml.workflow.construct_tape(circuit)().operations\n[Adjoint(T(0)), X(0), T(0), Z(0), Adjoint(T(0)), X(0), T(0)]",
+  "PR Link": "https://github.com/PennyLaneAI/pennylane/pull/8722",
+  "Language": "python"
+}

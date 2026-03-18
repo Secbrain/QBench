@@ -1,0 +1,32 @@
+{
+  "Index": 6,
+  "Project Name": "qiskit",
+  "Project Link": "https://github.com/Qiskit/qiskit",
+  "Task Type": "bug",
+  "Fix Commit": "cf7e0a9bf589f13a632f509ae6b1d6727c9f11cc",
+    "Fix Files": [
+    {
+      "file_name": "crates/transpiler/src/passes/alap_schedule_analysis.rs",
+      "lines": [[190, 239]]
+    },
+    {
+      "file_name": "crates/transpiler/src/passes/asap_schedule_analysis.rs",
+      "lines": [[167, 216]]
+    },
+    {
+      "file_name": "releasenotes/notes/fix-scheduling-empty-circuit-18a526082cac6925.yaml",
+      "lines": [[1, 6]]
+    },
+    {
+      "file_name": "test/python/transpiler/test_scheduling_padding_pass.py",
+      "lines": [[18, 25], [127, 149]]
+    }
+  ],
+  "Issue Link": "https://github.com/Qiskit/qiskit/issues/15145",
+  "Issue Title": "ASAPScheduleAnalysis and ALAPScheduleAnalysis passes fail on empty circuits",
+  "Issue Description": "ALAPScheduleAnalysis and ASAPScheduleAnalysis both fail with a message saying \"No durations provided\" when durations are provided, but the circuit has no operations.",
+  "PR Link": "https://github.com/Qiskit/qiskit/pull/15147",
+  "Language": "python"
+
+}
+

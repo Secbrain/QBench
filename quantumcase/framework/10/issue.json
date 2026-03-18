@@ -1,0 +1,26 @@
+{
+  "Index": 10,
+  "Project Name": "qiskit",
+  "Project Link": "https://github.com/Qiskit/qiskit",
+  "Task Type": "Bug Fix",
+  "Fix Commit": "f9b6f4000c32ffd8acd6d62f8fceaed27803c6b0",
+  "Fix Files": [
+    {
+      "file_name": "crates/synthesis/src/permutation/mod.rs",
+      "lines": [[122, 124]]
+    },
+    {
+      "file_name": "releasenotes/notes/fix-0q-permutation-synthesis-e98a6e8909faf279.yaml",
+      "lines": [[1, 1]]
+    },
+    {
+      "file_name": "test/python/synthesis/test_permutation_synthesis.py",
+      "lines": [[38, 40],[74,76],[92,94],[113,115],[140,142]]
+    }
+  ],
+  "Issue Link": "https://github.com/Qiskit/qiskit/issues/15550",
+  "Issue Title": "synth_permutation_reverse_lnn_kms hangs instead of raising error for 0 qubits",
+  "Issue Description": "When calling synth_permutation_reverse_lnn_kms with num_qubits_invalid = 0, the function does not raise an error as expected. Instead, it consumes memory continuously and produces no output, eventually requiring the system to kill the process.",
+  "PR Link": "https://github.com/Qiskit/qiskit/pull/15556",
+  "Language": "python"
+}

@@ -1,0 +1,10 @@
+{
+  "Index": "9",
+  "Project Name": "qiskit",
+  "Project Link": "https://github.com/Qiskit/qiskit",
+  "Task Type": "Bug Fix",
+  "Issue Link": "https://github.com/Qiskit/qiskit/issues/15278",
+  "Issue Title": "pyo3_runtime.PanicException raised for simple circuit execution",
+  "Issue Description": "Bit of a weird one. I'm getting the following error when executing a circuit with the QasmSimulator backend,",
+  "Language": "python"
+}

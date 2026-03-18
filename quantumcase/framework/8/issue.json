@@ -1,0 +1,25 @@
+{
+  "Index": 8,
+  "Project Name": "Cirq",
+  "Project Link": "https://github.com/quantumlib/Cirq",
+  "Task Type": "bug",
+  "Fix Commit": "9c443b65527b41743416712cb3202abda33558cc",
+    "Fix Files": [
+    {
+      "file_name": "cirq-core/cirq/transformers/diagonal_optimization.py",
+      "lines": [[35, 42], [96, 104], [119, 131]]
+    },
+    {
+      "file_name": "cirq-core/cirq/transformers/diagonal_optimization_test.py",
+      "lines": [[236, 359]]
+    }
+  ],
+  "Issue Link": "https://github.com/quantumlib/Cirq/issues/7831",
+  "Issue Title": "drop_diagonal_before_measurement does not use the context argument",
+  "Issue Description": "The drop_diagonal_before_measurement transformer added in #7790 has an optional context argument for TransformerContext, but it does not use its tags_to_ignore and deep attributes.\nWe need to extend the transformer code to follow the tags_to_ignore and deep values.",
+  "PR Link": "https://github.com/quantumlib/Cirq/pull/7837",
+  "Language": "python"
+}
+
+
+

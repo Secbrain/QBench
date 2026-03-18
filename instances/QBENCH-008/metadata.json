@@ -1,0 +1,10 @@
+﻿{
+  "id": "QBENCH-008",
+  "track": "ScriptTrack",
+  "oracle_type": "probabilistic",
+  "summary": "Sampler-based parity circuit missing phase flip",
+  "environment": {
+    "python": "3.10",
+    "deps": ["qiskit==1.2.4"]
+  }
+}

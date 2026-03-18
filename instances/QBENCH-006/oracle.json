@@ -1,0 +1,6 @@
+﻿{
+  "type": "probabilistic",
+  "expected": {"00": 0.5, "11": 0.5},
+  "tolerance": 0.08,
+  "repeats": 20
+}

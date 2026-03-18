@@ -1,0 +1,10 @@
+{
+  "Index": "8",
+  "Project Name": "qiskit",
+  "Project Link": "https://github.com/Qiskit/qiskit",
+  "Task Type": "Bug Fix",
+  "Issue Link": "https://github.com/Qiskit/qiskit/issues/15734",
+  "Issue Title": "Transpiler not decomposing nested dcx gate for AerBackend below optimisation level 2",
+  "Issue Description": "When trying to transpile my circuit which has a dcx gate nested within a single conditional gate, with an additional empty conditional gate nested aftewards, the transpiler fails to decompose it and causing an AerError error: qiskit_aer.aererror.AerError: 'unknown instruction: dcx'",
+  "Language": "python"
+}

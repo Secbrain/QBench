@@ -1,0 +1,144 @@
+diff --git a/pennylane/ops/op_math/change_op_basis.py b/pennylane/ops/op_math/change_op_basis.py
+index ef11089a2ce..e7975d286d4 100644
+--- a/pennylane/ops/op_math/change_op_basis.py
++++ b/pennylane/ops/op_math/change_op_basis.py
+@@ -111,6 +111,9 @@ def __init__(self, compute_op: Operator, target_op: Operator, uncompute_op: Oper
+             uncompute_op = adjoint(compute_op)
+         super().__init__(uncompute_op, target_op, compute_op)
+ 
++    def _flatten(self):
++        return tuple(reversed(self.operands)), tuple()
++
+     # pylint: disable=arguments-differ
+     @classmethod
+     def _primitive_bind_call(cls, compute_op, target_op, uncompute_op=None):
+diff --git a/pennylane/templates/subroutines/arithmetic/temporary_and.py b/pennylane/templates/subroutines/arithmetic/temporary_and.py
+index 12256ec7569..8b76eed893d 100644
+--- a/pennylane/templates/subroutines/arithmetic/temporary_and.py
++++ b/pennylane/templates/subroutines/arithmetic/temporary_and.py
+@@ -219,44 +219,56 @@ def compute_decomposition(
+ 
+ 
+ def _temporary_and_resources():
+-    basis_rep = change_op_basis_resource_rep(resource_rep(ops.T), resource_rep(ops.CNOT))
+-
+     number_xs = 4  # worst case scenario
++    prod_rep = resource_rep(
++        ops.Prod,
++        resources={
++            resource_rep(ops.Hadamard): 1,
++            resource_rep(ops.T): 1,
++            resource_rep(ops.CNOT): 1,
++            adjoint_resource_rep(ops.T, {}): 1,
++        },
++    )
+     return {
+         resource_rep(ops.X): number_xs,
+-        change_op_basis_resource_rep(
+-            resource_rep(ops.Hadamard),
+-            change_op_basis_resource_rep(basis_rep, resource_rep(ops.CNOT), basis_rep),
+-            resource_rep(ops.Hadamard),
+-        ): 1,
++        change_op_basis_resource_rep(prod_rep, ops.CNOT, prod_rep): 1,
+         adjoint_resource_rep(ops.S, {}): 1,
+     }
+ 
+ 
+-@register_resources(_temporary_and_resources)
++@register_resources(_temporary_and_resources, exact=False)
+ def _temporary_and(wires: WiresLike, **kwargs):
++
+     control_values = kwargs["control_values"]
+     if control_values[0] == 0:
+         ops.X(wires[0])
+-
+     if control_values[1] == 0:
+         ops.X(wires[1])
+ 
+     ops.change_op_basis(
+-        ops.Hadamard(wires=wires[2]),
+-        ops.change_op_basis(
+-            ops.change_op_basis(ops.T(wires=wires[2]), ops.CNOT(wires=[wires[1], wires[2]])),
+-            ops.CNOT(wires=[wires[0], wires[2]]),
+-            ops.change_op_basis(ops.T(wires=wires[2]), ops.CNOT(wires=[wires[1], wires[2]])),
++        ops.prod(
++            *[
++                ops.adjoint(ops.T(wires=wires[2])),
++                ops.CNOT(wires=[wires[1], wires[2]]),
++                ops.T(wires=wires[2]),
++                ops.H(wires[2]),
++            ]
++        ),
++        ops.CNOT(wires=[wires[0], wires[2]]),
++        ops.prod(
++            *[
++                ops.H(wires[2]),
++                ops.adjoint(ops.T(wires=wires[2])),
++                ops.CNOT(wires=[wires[1], wires[2]]),
++                ops.T(wires=wires[2]),
++            ]
+         ),
+-        ops.Hadamard(wires=wires[2]),
+     )
+ 
+     ops.adjoint(ops.S(wires=wires[2]))
+ 
+     if control_values[0] == 0:
+         ops.X(wires[0])
+-
+     if control_values[1] == 0:
+         ops.X(wires[1])
+ 
+@@ -264,9 +276,8 @@ def _temporary_and(wires: WiresLike, **kwargs):
+ add_decomps(TemporaryAND, _temporary_and)
+ 
+ 
+-def _adjoint_temporary_and_resources(
+-    base_class=None, base_params=None
+-):  # pylint: disable=unused-argument
++# pylint: disable=unused-argument
++def _adjoint_temporary_and_resources(base_class=None, base_params=None):
+     return {ops.Hadamard: 1, ops.MidMeasure: 1, ops.CZ: 1}
+ 
+ 
+diff --git a/tests/ops/functions/conftest.py b/tests/ops/functions/conftest.py
+index 29e2933f713..f9d210f887b 100644
+--- a/tests/ops/functions/conftest.py
++++ b/tests/ops/functions/conftest.py
+@@ -41,7 +41,7 @@ def _trotterize_qfunc_dummy(time, theta, phi, wires, flip=False):
+ _INSTANCES_TO_TEST = [
+     (qml.ops.MidMeasure(wires=0), {"skip_capture": True}),
+     (qml.ops.PauliMeasure("X", wires=0), {"skip_capture": True}),
+-    (ChangeOpBasis(qml.PauliX(0), qml.PauliZ(0)), {}),
++    (ChangeOpBasis(qml.T(0), qml.PauliZ(0)), {}),
+     (qml.sum(qml.PauliX(0), qml.PauliZ(0)), {}),
+     (qml.sum(qml.X(0), qml.X(0), qml.Z(0), qml.Z(0)), {}),
+     (qml.BasisState([1], wires=[0]), {"skip_differentiation": True}),
+diff --git a/tests/templates/subroutines/arithmetic/test_temporary_and.py b/tests/templates/subroutines/arithmetic/test_temporary_and.py
+index f81a7476bd0..2ecc3bac089 100644
+--- a/tests/templates/subroutines/arithmetic/test_temporary_and.py
++++ b/tests/templates/subroutines/arithmetic/test_temporary_and.py
+@@ -161,19 +161,19 @@ def circuit():
+             qml.X(0),
+             qml.X(1),
+             qml.H("aux0"),
+-            qml.adjoint(qml.T("aux0")),
++            qml.T("aux0"),
+             qml.H("aux0"),
+             qml.CZ(wires=[1, "aux0"]),
+             qml.H("aux0"),
+-            qml.T("aux0"),
++            qml.adjoint(qml.T("aux0")),
+             qml.H("aux0"),
+             qml.CZ(wires=[0, "aux0"]),
+             qml.H("aux0"),
+-            qml.adjoint(qml.T("aux0")),
++            qml.T("aux0"),
+             qml.H("aux0"),
+             qml.CZ(wires=[1, "aux0"]),
+             qml.H("aux0"),
+-            qml.T("aux0"),
++            qml.adjoint(qml.T("aux0")),
+             qml.H("aux0"),
+             qml.adjoint(qml.S("aux0")),
+             qml.X(0),

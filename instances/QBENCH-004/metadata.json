@@ -1,0 +1,10 @@
+﻿{
+  "id": "QBENCH-004",
+  "track": "ScriptTrack",
+  "oracle_type": "probabilistic",
+  "summary": "Bitstring ordering swapped in measurement",
+  "environment": {
+    "python": "3.10",
+    "deps": []
+  }
+}

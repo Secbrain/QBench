@@ -1,0 +1,17 @@
+File "e:\Lab\Qiskit\QuantumSWE-master\QuantumSWE-master\quantumswe\scripts\0\reproduce_scripts\buggy.py", line 23, in <module>
+    main()
+  File "e:\Lab\Qiskit\QuantumSWE-master\QuantumSWE-master\quantumswe\scripts\0\reproduce_scripts\buggy.py", line 20, in main
+    inverse = circuit.inverse()
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\circuit\quantumcircuit.py", line 1880, in inverse
+    instruction.replace(operation=instruction.operation.inverse(annotated=annotated))
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\circuit\instruction.py", line 421, in inverse
+    inverse_gate = Gate(name=name, num_qubits=self.num_qubits, params=self.params.copy())
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\circuit\gate.py", line 44, in __init__
+    super().__init__(name, num_qubits, 0, params, label=label)
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\circuit\instruction.py", line 102, in __init__
+    self.params = params  # must be at last (other properties may be required for validation)
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\circuit\instruction.py", line 279, in params
+    self._params.append(self.validate_parameter(single_param))
+  File "F:\Anaconda\envs\qiskit_env\lib\site-packages\qiskit\circuit\gate.py", line 272, in validate_parameter
+    raise CircuitError(f"Invalid param type {type(parameter)} for gate {self.name}.")
+qiskit.circuit.exceptions.CircuitError: "Invalid param type <class 'complex'> for gate initialize_dg."
