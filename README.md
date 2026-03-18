@@ -65,8 +65,6 @@ QBench/
 ├── examples/
 │   ├── pilot_instances/
 │   └── templates/
-├── releases/
-│   └── v0.1.0/
 ├── scripts/
 │   ├── data_prep/
 │   │   ├── normalize_issue_schema.py
