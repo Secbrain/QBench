@@ -62,9 +62,6 @@ QBench/
 ├── docs/
 │   ├── schema.md
 │   └── release_process.md
-├── data/
-│   ├── raw/
-│   └── normalized/
 ├── examples/
 │   ├── pilot_instances/
 │   └── templates/
@@ -86,20 +83,6 @@ QBench/
 │       └── validation.py
 └── tests/
 ```
-
-### Repository layers
-
-#### 1. `data/raw/`
-Original collected corpus, such as issue metadata, patch diffs, and project provenance.
-
-#### 2. `data/normalized/`
-Schema-normalized exports used by downstream tooling.
-
-#### 3. `examples/pilot_instances/`
-Runnable pilot instances used to prototype the benchmark protocol.
-
-#### 4. `releases/`
-Frozen, versioned benchmark releases intended for official evaluation and reporting.
 
 ---
 
